@@ -23,7 +23,9 @@ export function TicketCard({ ticket, agent }: TicketCardProps) {
           Assigned to:{" "}
           {agent ? `${agent.name} ${agent.lastName}` : "Unassigned"}
         </p>
-        <PriorityBadge priority={ticket.priority} />
+        <div className="mt-2">
+          <PriorityBadge priority={ticket.priority} />
+        </div>
       </article>
     </Link>
   );

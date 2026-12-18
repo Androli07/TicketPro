@@ -2,6 +2,8 @@ import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { getTicketMessages, getAgents, getTicket } from "../api/ticketsApi";
 import type { Ticket, Message, Agent } from "../types/ticket";
+import { StatusBadge } from "../components/StatusBadge";
+import { PriorityBadge } from "../components/PriorityBadge";
 
 export function TicketDetailPage() {
   const [ticket, setTicket] = useState<Ticket | null>(null);
@@ -51,6 +53,10 @@ export function TicketDetailPage() {
     return <p className="p-6">Ticket not found</p>;
   }
 
+  const assignedAgent = agents.find(
+    (agent) => agent.id === ticket.assignedAgentId,
+  );
+
   return (
     <main className="mx-auto max-w-4xl p-6">
       <Link
@@ -59,7 +65,27 @@ export function TicketDetailPage() {
       >
         ← Back to tickets
       </Link>
-      <h1 className="mb-2 text-2xl font-bold">{ticket.subject}</h1>
+
+      <header className="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="text-2xl font-bold">{ticket.subject}</h1>
+          <div className="flex items-center gap-2">
+            <StatusBadge status={ticket.status} />
+            <PriorityBadge priority={ticket.priority} />
+          </div>
+        </div>
+
+        <p className="mt-2 text-sm text-gray-600">
+          Client: {ticket.client.name} ({ticket.client.email})
+        </p>
+        <p className="mt-1 text-sm text-gray-600">
+          Assigned to:{" "}
+          {assignedAgent
+            ? `${assignedAgent.name} ${assignedAgent.lastName}`
+            : "Unassigned"}
+        </p>
+      </header>
+
       <p className="text-gray-700">{ticket.description}</p>
       <p className="mt-4 text-sm text-gray-500">{messages.length} messages</p>
     </main>

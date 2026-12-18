@@ -19,7 +19,7 @@ interface PrioritySylesProps {
 export function PriorityBadge({ priority }: PrioritySylesProps) {
   return (
     <span
-      className={`rounded-full px-2 py-0.5 text-xs inline-block mt-2 font-medium ${priorityStyles[priority]}`}
+      className={`rounded-full px-2 py-0.5 text-xs inline-block font-medium ${priorityStyles[priority]}`}
     >
       {priorityLabels[priority]}
     </span>
