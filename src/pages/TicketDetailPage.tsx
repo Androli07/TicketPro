@@ -4,6 +4,7 @@ import { getTicketMessages, getAgents, getTicket } from "../api/ticketsApi";
 import type { Ticket, Message, Agent } from "../types/ticket";
 import { StatusBadge } from "../components/StatusBadge";
 import { PriorityBadge } from "../components/PriorityBadge";
+import { MessageBubble } from "../components/MessageBubble";
 
 export function TicketDetailPage() {
   const [ticket, setTicket] = useState<Ticket | null>(null);
@@ -86,8 +87,38 @@ export function TicketDetailPage() {
         </p>
       </header>
 
-      <p className="text-gray-700">{ticket.description}</p>
-      <p className="mt-4 text-sm text-gray-500">{messages.length} messages</p>
+      <section className="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+        <h2 className="mb-2 font-semibold">Description</h2>
+        <p className="text-gray-700">{ticket.description}</p>
+      </section>
+
+      <section className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+        <h2 className="mb-4 font-semibold">Conversation ({messages.length})</h2>
+
+        {messages.length === 0 ? (
+          <p className="text-sm text-gray-500">No messages yet.</p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {messages.map((message) => {
+              const author = agents.find(
+                (agent) => agent.id === message.agentId,
+              );
+              const authorName =
+                message.authorType === "agent" && author
+                  ? `${author.name} ${author.lastName}`
+                  : ticket.client.name;
+
+              return (
+                <MessageBubble
+                  key={message.id}
+                  message={message}
+                  authorName={authorName}
+                />
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }
