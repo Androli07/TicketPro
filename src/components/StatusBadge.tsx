@@ -1,4 +1,5 @@
 import type { TicketStatus } from "../types/ticket";
+import { statusLabels } from "../constants/labels";
 
 const statusStyles: Record<TicketStatus, string> = {
   unattended: "bg-red-100 text-red-700",
@@ -6,14 +7,6 @@ const statusStyles: Record<TicketStatus, string> = {
   pending: "bg-amber-100 text-amber-700",
   solved: "bg-green-100 text-green-700",
   archived: "bg-gray-100 text-gray-600",
-};
-
-const statusLabels: Record<TicketStatus, string> = {
-  unattended: "Unattended",
-  in_progress: "In progress",
-  pending: "Pending",
-  solved: "Solved",
-  archived: "Archived",
 };
 
 interface StatusBadgeProps {

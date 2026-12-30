@@ -44,3 +44,13 @@ export interface Message {
   content: string;
   createdAt: string;
 }
+
+// Datos que el frontend envía para crear un mensaje.
+// Pick toma solo algunas propiedades de Message: el id y la fecha los genera el servidor.
+export type NewMessage = Pick<Message, "authorType" | "agentId" | "content">;
+
+// Cambios permitidos sobre un ticket. Partial las vuelve todas opcionales,
+// así podemos enviar solo lo que cambió (por ejemplo, solo el status).
+export type TicketUpdate = Partial<
+  Pick<Ticket, "status" | "priority" | "assignedAgentId">
+>;
